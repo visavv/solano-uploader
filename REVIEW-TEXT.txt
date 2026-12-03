@@ -1,0 +1,9 @@
+Solano Uploader is a Windows desktop app a video editor uses to publish finished short videos to the TikTok creator accounts they manage.
+
+Login Kit: "Connect TikTok" opens TikTok's authorize page (PKCE, localhost desktop redirect). Tokens stay on the user's computer and are refreshed automatically.
+
+user.info.basic: the app shows the connected account's avatar and nickname on the posting screen, so the user sees which account receives the post.
+
+video.publish: the user picks a video, writes a caption and the app calls creator_info/query. It shows a preview, privacy options from TikTok (no default), comment/Duet/Stitch, commercial content disclosure and the Music Usage Confirmation. After the user confirms, it uploads (FILE_UPLOAD) now or at the scheduled time and polls status/fetch.
+
+video.upload: the user can instead choose "Send as draft"; the video goes to the TikTok inbox to edit and post in the app.

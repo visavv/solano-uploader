@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solano Uploader</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/icon.png" alt=""> Solano Uploader</div>
+  <div id="account" class="account"></div>
+</header>
+
+<section id="connect" class="connect hidden">
+  <img src="/icon.png" alt="" class="big-icon">
+  <h1>Connect a TikTok account</h1>
+  <p>Sign in with TikTok to let Solano Uploader publish the videos you confirm to that account.</p>
+  <a class="btn primary" href="/login">Connect TikTok</a>
+  <p id="login-error" class="error"></p>
+</section>
+
+<main id="app" class="hidden">
+  <section class="col files">
+    <h2>1. Pick a video</h2>
+    <div class="row">
+      <input id="folder" placeholder="Folder with finished videos" spellcheck="false">
+      <button id="load" class="btn">Open</button>
+    </div>
+    <ul id="filelist" class="filelist"></ul>
+  </section>
+
+  <section class="col compose">
+    <h2>2. Review the post</h2>
+    <div id="empty" class="muted">Choose a video on the left.</div>
+    <form id="post" class="hidden" autocomplete="off">
+      <div class="preview-wrap">
+        <video id="preview" controls playsinline></video>
+        <div class="posting-as">Posting to <img id="pa-avatar" alt=""> <b id="pa-name"></b></div>
+      </div>
+      <div class="fields">
+        <fieldset>
+          <legend>How</legend>
+          <label class="check"><input type="radio" name="mode" value="direct" checked> Post directly to the profile</label>
+          <label class="check"><input type="radio" name="mode" value="draft"> Send as draft – finish and post it in the TikTok app</label>
+        </fieldset>
+        <div id="direct-only">
+        <label>Caption
+          <textarea id="caption" maxlength="2200" rows="4"></textarea>
+        </label>
+        <p id="dur-warn" class="error hidden"></p>
+
+        <label>Who can view this video
+          <select id="privacy" required>
+            <option value="" disabled selected>Select privacy</option>
+          </select>
+        </label>
+        <p id="privacy-note" class="note hidden"></p>
+
+        <fieldset>
+          <legend>Allow users to</legend>
+          <label class="check"><input type="checkbox" id="c-comment"> Comment</label>
+          <label class="check"><input type="checkbox" id="c-duet"> Duet</label>
+          <label class="check"><input type="checkbox" id="c-stitch"> Stitch</label>
+        </fieldset>
+
+        <fieldset>
+          <label class="switch"><input type="checkbox" id="disclose"> Disclose video content</label>
+          <p class="muted small">Turn on to disclose that this video promotes goods or services in exchange for something of value.</p>
+          <div id="disclose-opts" class="hidden">
+            <label class="check"><input type="checkbox" id="your-brand"> Your brand <span class="muted small">– you are promoting yourself or your own business</span></label>
+            <label class="check"><input type="checkbox" id="branded"> Branded content <span class="muted small">– you are promoting another brand or a third party</span></label>
+            <p id="label-note" class="note hidden"></p>
+          </div>
+        </fieldset>
+        </div>
+        <p id="draft-note" class="note hidden">The video will be sent to the account's TikTok inbox. Open TikTok to add the caption and settings, then post it there.</p>
+
+        <fieldset>
+          <legend>When</legend>
+          <label class="check"><input type="radio" name="when" value="now" checked> Post now</label>
+          <label class="check"><input type="radio" name="when" value="later"> Schedule for
+            <input type="datetime-local" id="at"></label>
+        </fieldset>
+
+        <p id="consent" class="consent"></p>
+        <button id="submit" class="btn primary wide" type="submit" disabled>Post</button>
+        <p id="form-error" class="error"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="col queue">
+    <h2>3. Queue</h2>
+    <table>
+      <thead><tr><th>When</th><th>Video</th><th>Status</th><th></th></tr></thead>
+      <tbody id="queue"></tbody>
+    </table>
+    <p class="muted small">After posting, it may take a few minutes for the video to appear on the profile.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
